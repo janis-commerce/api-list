@@ -1,6 +1,6 @@
 {
   "name": "@janiscommerce/api-list",
-  "version": "8.2.0-export-beta.26",
+  "version": "8.2.0-export-beta.27",
   "description": "A package to handle Janis List APIs",
   "main": "lib/index.js",
   "scripts": {
@@ -10,7 +10,7 @@
     "coverage": "nyc npm test",
     "lint": "eslint lib/ tests/",
     "prepare": "husky install",
-    "build-types": "tsc lib/index.js --declaration --allowJs --emitDeclarationOnly --outDir types --skipLibCheck",
+    "build-types": "node init && tsc lib/index.js --declaration --allowJs --emitDeclarationOnly --outDir types --skipLibCheck",
     "postpublish": "./.postpublish.sh"
   },
   "repository": {
