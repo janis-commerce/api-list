@@ -9,7 +9,7 @@
     "coverage": "nyc npm test",
     "lint": "eslint lib/ tests/",
     "prepare": "husky install",
-    "build-types": "tsc lib/index.js --declaration --allowJs --emitDeclarationOnly --outDir types --skipLibCheck",
+    "build-types": "node init && tsc lib/index.js --declaration --allowJs --emitDeclarationOnly --outDir types --skipLibCheck",
     "coverage-ci": "nyc --reporter=lcov --reporter=text-summary mocha --exit --recursive tests/ --no-deprecation"
   },
   "repository": {
