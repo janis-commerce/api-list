@@ -391,6 +391,40 @@ describe('Export SQS Consumer', () => {
 		}]);
 	});
 
+	it('Should send message when the model returns an empty page of documents', async () => {
+
+		class ProductApiList extends ApiListData {}
+
+		mockRequire(apiListPath, ProductApiList);
+
+		sinon.stub(ProductModel.prototype, 'getPaged')
+			.callsFake((params, callback) => callback.call(null, []));
+
+		await SQSHandler.handle(ExportConsumer, validEvent);
+
+		assertUploaderAdd([]);
+
+		sinon.assert.notCalled(Uploader.prototype.upload);
+
+		sinon.assert.calledOnceWithExactly(ProductModel.prototype.getPaged, { page: 1, limit: 10000 }, sinon.match.func);
+
+		assertSendMessage([{
+			QueueUrl: queueUrl,
+			MessageBody: JSON.stringify({
+				exportId,
+				entity,
+				part: 1,
+				isLastPart: true,
+				pageSize: 10000,
+				rowsPerFile: 250000,
+				rowsCount: 0,
+				lastId: null,
+				dateStart: currentDate.toISOString(),
+				dateEnd: currentDate.toISOString()
+			})
+		}]);
+	});
+
 	it('Should not format rows for dependencies', async () => {
 
 		class ProductDependencyApiList extends ApiListData {

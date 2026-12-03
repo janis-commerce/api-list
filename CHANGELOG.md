@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - Updated `typescript` to `^5.9.3`. Emitted declarations are now more precise (optional getters are typed as `| undefined`)
+- Coverage thresholds set to 100%
 
 ## [9.2.0] - 2026-06-17
 ### Added
