@@ -2,9 +2,6 @@
   "include": [
     "lib/"
   ],
-  "exclude": [
-    "lib/export/export-serverless-helper-hooks.js"
-  ],
   "extension": [
     ".js"
   ],
@@ -14,7 +11,7 @@
   "check-coverage": true,
   "skip-full": true,
   "statements": 100,
-  "branches": 99,
+  "branches": 100,
   "functions": 100,
   "lines": 100
 }
